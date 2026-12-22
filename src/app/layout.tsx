@@ -25,11 +25,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Google Analytics */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-PKEZP09C57"
-          strategy="afterInteractive"
-        />
+        {/* Shared initialization for Google Analytics and Tag Manager */}
         <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
@@ -38,6 +34,15 @@ export default function RootLayout({
             gtag('config', 'G-PKEZP09C57');
           `}
         </Script>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-PKEZP09C57"
+          strategy="afterInteractive"
+        />
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-N3BRH9MT"
+          strategy="afterInteractive"
+        />
       </head>
       <body className="antialiased">
         <QueryProvider>
