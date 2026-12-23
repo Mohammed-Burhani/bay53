@@ -68,5 +68,12 @@
   <priority>0.80</priority>
 </url>
 
+<url>
+  <loc>https://bay53.in/pricing</loc>
+</url>
+
+<url>
+  <loc>https://bay53.in/blog</loc>
+</url>
 
 </urlset>
