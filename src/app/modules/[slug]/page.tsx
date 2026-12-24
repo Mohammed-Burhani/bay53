@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Header from "@/components/sections/header";
 import ModuleHero from "@/components/sections/module-details/module-hero";
 import ModuleChallenges from "@/components/sections/module-details/module-challenges";
@@ -13,6 +14,15 @@ import { notFound } from "next/navigation";
 // Force dynamic rendering - no caching
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  return { alternates: { canonical: `/modules/${encodeURIComponent(slug)}` } };
+}
 
 export async function generateStaticParams() {
   const modules = await getAllModules();

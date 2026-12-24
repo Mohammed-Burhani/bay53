@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import { getBlogBySlug, getAllBlogs } from "@/lib/sanity-queries";
@@ -10,6 +11,15 @@ import Link from "next/link";
 
 // Revalidate every 60 seconds
 export const revalidate = 60;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  return { alternates: { canonical: `/blog/${encodeURIComponent(slug)}` } };
+}
 
 export async function generateStaticParams() {
   const blogs = await getAllBlogs();

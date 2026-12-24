@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bay53.in/sitemap.xml
+Sitemap: https://www.bay53.com/sitemap.xml

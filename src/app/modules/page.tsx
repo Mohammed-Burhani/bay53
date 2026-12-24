@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Header from "@/components/sections/header";
 import ModulesHero from "@/components/sections/modules-hero";
 import ModulesGrid from "@/components/sections/modules-grid";
@@ -8,6 +9,10 @@ import Footer from "@/components/sections/footer";
 // Force dynamic rendering - no caching
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/modules" },
+};
 
 export default function ModulesPage() {
   return (

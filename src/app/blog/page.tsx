@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import { getAllBlogs } from "@/lib/sanity-queries";
@@ -8,6 +9,10 @@ import { Calendar, User, ArrowRight } from "lucide-react";
 
 // Revalidate every 60 seconds
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/blog" },
+};
 
 export default async function BlogPage() {
   const blogs = await getAllBlogs();
