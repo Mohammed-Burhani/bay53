@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
         destination: `${SITE_URL}/:path*`,
         permanent: true,
       },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "bay53\\.vercel\\.app" }],
+        destination: `${SITE_URL}/:path*`,
+        permanent: true,
+      },
     ];
   },
   images: {
