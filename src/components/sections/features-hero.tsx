@@ -1,79 +1,48 @@
-import React from 'react';
+import { ArrowDown, Factory, Truck } from "lucide-react";
+import { FeatureActions } from "./features-shared";
 
-const FeaturesHero = () => {
+const industries = [
+  {
+    title: "Trading and distribution",
+    icon: Truck,
+    href: "#trading",
+    description: "Follow a purchase from the supplier to the warehouse, then track stock, customer orders, deliveries, invoices and payments.",
+  },
+  {
+    title: "Manufacturing",
+    icon: Factory,
+    href: "#manufacturing",
+    description: "Check materials against the Bill of Materials (BOM), define routing, plan production orders and review costs.",
+  },
+];
+
+export default function FeaturesHero() {
   return (
-    <section 
-      className="relative py-20 px-4 bg-gradient-to-br from-[#fef3f2] via-[#f0fdf4] to-[#ecfeff]"
-      style={{
-        display: 'block',
-        position: 'relative',
-        width: '100%',
-        minHeight: '288px',
-        margin: '0px',
-        padding: '80px 16px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-        borderRadius: '0px',
-        boxShadow: 'none',
-        zIndex: 'auto'
-      }}
-    >
-      <div 
-        className="px-7 mx-auto text-center"
-        style={{
-          display: 'block',
-          position: 'static',
-          margin: '0px auto',
-          padding: '0px',
-          backgroundColor: 'rgba(0, 0, 0, 0)',
-          fontSize: '16px',
-          fontFamily: 'var(--font-sans)',
-          borderRadius: '0px',
-          boxShadow: 'none',
-          zIndex: 'auto'
-        }}
-      >
-        <h1 
-          className="text-5xl font-bold text-[#0f172a] mb-6"
-          style={{
-            display: 'block',
-            position: 'static',
-            margin: '0px 0px 24px',
-            padding: '0px',
-            backgroundColor: 'rgba(0, 0, 0, 0)',
-            fontSize: '48px',
-            fontWeight: 700,
-            lineHeight: '1.2',
-            letterSpacing: '-0.025em',
-            fontFamily: 'var(--font-sans)',
-            borderRadius: '0px',
-            boxShadow: 'none',
-            zIndex: 'auto'
-          }}
-        >
-          Powerful <span className="gradient-text">Features</span> for Modern Businesses
-        </h1>
-        <p 
-          className="text-xl text-[#475569] max-w-3xl mx-auto"
-          style={{
-            display: 'block',
-            position: 'static',
-            maxWidth: '768px',
-            margin: '0px auto',
-            padding: '0px',
-            backgroundColor: 'rgba(0, 0, 0, 0)',
-            fontSize: '20px',
-            lineHeight: '1.625',
-            fontFamily: 'var(--font-sans)',
-            borderRadius: '0px',
-            boxShadow: 'none',
-            zIndex: 'auto'
-          }}
-        >
-          BAY53 comes packed with features designed to streamline your operations, boost productivity, and drive business growth
-        </p>
+    <section className="hero-gradient px-4 py-14 sm:py-20">
+      <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-3xl text-center">
+          <h1 className="mb-6 text-balance text-4xl font-bold leading-tight tracking-tight text-slate-900 md:text-5xl">
+            ERP Software <span className="gradient-text">Features</span> for UAE Businesses
+          </h1>
+          <p className="mb-8 text-lg leading-relaxed md:text-xl">
+            BAY53 ERP connects accounting, inventory, purchasing, sales, distribution and production.
+            Your teams can follow the same order across departments without re-entering the details in separate spreadsheets.
+          </p>
+          <FeatureActions />
+        </div>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {industries.map(({ title, icon: Icon, description, href }) => (
+            <a key={href} href={href} className="rounded-xl border border-white bg-white/80 p-6 shadow-soft transition-shadow hover:shadow-lg">
+              <span className="flex items-center gap-3 text-lg font-semibold text-slate-900">
+                <Icon aria-hidden="true" className="size-6 shrink-0 text-emerald-700" />
+                {title}
+                <ArrowDown aria-hidden="true" className="ml-auto size-5 shrink-0 text-blue-700" />
+              </span>
+              <p className="mt-3 leading-relaxed">{description}</p>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );
-};
-
-export default FeaturesHero;
+}
