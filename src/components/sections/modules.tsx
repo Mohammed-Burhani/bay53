@@ -10,79 +10,62 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { getAllModules } from "@/lib/sanity-queries";
+import { getModuleLink } from "@/lib/module-links";
 
 const coreModules = [
   {
     title: "Financial Accounting",
     description: "Manage the general ledger, receivables, payables, invoices, payments and financial reporting. Know what is owed, what is due and what has been paid.",
     icon: BarChart3,
-    slugs: ["accounting", "financial-accounting", "smart-accounting"],
-    titlePattern: /accounting|finance/i,
+    key: "accounting",
     linkLabel: "Explore smart accounting",
   },
   {
     title: "Inventory Management",
     description: "Record stock receipts, issues and transfers, verify stock and set reorder levels so replenishment is planned rather than reactive.",
     icon: Package,
-    slugs: ["inventory", "inventory-management", "stock-management"],
-    titlePattern: /inventory|stock management/i,
+    key: "inventory",
     linkLabel: "See inventory management",
   },
   {
     title: "Sales, Billing and Invoicing",
     description: "Prepare quotations, convert them into sales orders, manage deliveries and invoices, and record sales returns.",
     icon: TrendingUp,
-    slugs: ["sales", "sales-and-distribution", "billing-and-invoicing", "billing-invoicing", "billing"],
-    titlePattern: /sales|billing|invoicing/i,
+    key: "sales",
     linkLabel: "View billing and invoicing",
   },
   {
     title: "Purchasing and Vendor Management",
     description: "Control requisitions, supplier quotations, purchase orders and goods receipts, with vendor information maintained alongside each purchase.",
     icon: ShoppingCart,
-    slugs: ["purchasing", "purchase", "procurement", "purchasing-and-vendor-management"],
-    titlePattern: /purchas|procurement|vendor/i,
+    key: "purchasing",
     linkLabel: "Explore purchasing",
   },
   {
     title: "Production",
     description: "Define Bills of Materials and routing, plan production, raise production orders and track production costing.",
     icon: Factory,
-    slugs: ["production", "manufacturing", "production-management"],
-    titlePattern: /production|manufacturing/i,
+    key: "production",
     linkLabel: "Explore production",
   },
   {
     title: "CRM",
     description: "Centralise contacts and leads, track opportunities, automate follow-up reminders and review conversion through sales analytics. Manage customer communication by email, calls and chat.",
     icon: Users,
-    slugs: ["crm", "customer-relationship-management"],
-    titlePattern: /crm|customer relationship/i,
+    key: "crm",
     linkLabel: "Discover BAY53 CRM",
   },
   {
     title: "Quality Management",
     description: "Inspect raw materials, monitor work in progress and check finished goods. Receive defect alerts, manage inspection tasks, track compliance and analyse recurring defects.",
     icon: ShieldCheck,
-    slugs: ["quality-management", "quality", "quality-control"],
-    titlePattern: /quality/i,
+    key: "quality",
     linkLabel: "Explore quality management",
   },
-];
-
-type PublishedModule = { slug: string; title: string };
+] as const;
 
 export default async function IntegratedModules() {
-  // Keep the approved homepage copy independent of CMS availability, while
-  // resolving detail links only to modules that actually exist in Sanity.
-  const modules = await getAllModules();
-  const published: PublishedModule[] = Array.isArray(modules)
-    ? modules.filter((module): module is PublishedModule =>
-        typeof module?.slug === "string" && module.slug.length > 0 &&
-        typeof module.title === "string"
-      )
-    : [];
+  const moduleLink = await getModuleLink();
 
   return (
     <section id="core-modules" className="scroll-mt-28 py-20 px-4 bg-gradient-to-br from-[#f0fdf4] via-white to-[#ecfeff]">
@@ -97,11 +80,8 @@ export default async function IntegratedModules() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {coreModules.map(({ title, description, icon: Icon, slugs, titlePattern, linkLabel }) => {
-            const match = slugs
-              .map((slug) => published.find((module) => module.slug === slug))
-              .find(Boolean) ?? published.find((module) => titlePattern.test(module.title));
-
+          {coreModules.map(({ title, description, icon: Icon, key, linkLabel }) => {
+            const href = moduleLink(key);
             return (
               <article
                 key={title}
@@ -113,10 +93,10 @@ export default async function IntegratedModules() {
                 <h3 className="text-[18px] font-semibold text-[#0f172a] mb-3 tracking-tight">{title}</h3>
                 <p className="text-[14px] text-[#475569] leading-relaxed flex-1">{description}</p>
                 <Link
-                  href={match ? "/modules/" + encodeURIComponent(match.slug) : "/modules"}
+                  href={href ?? "/modules"}
                   className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#2563eb] hover:underline"
                 >
-                  {match ? linkLabel : "Explore " + title}
+                  {href ? linkLabel : "Explore " + title}
                   <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
                 </Link>
               </article>

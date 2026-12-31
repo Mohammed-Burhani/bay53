@@ -158,7 +158,7 @@ const ContactForms = () => {
 
         <div className="grid lg:grid-cols-2 gap-10">
           {/* Send us a Message Form */}
-          <div className="rounded-2xl bg-white/90 backdrop-blur-sm text-[#0f172a] border-2 border-white/50 shadow-2xl overflow-hidden hover:shadow-3xl transition-all duration-300">
+          <div id="sales" className="scroll-mt-32 rounded-2xl bg-white/90 backdrop-blur-sm text-[#0f172a] border-2 border-white/50 shadow-2xl overflow-hidden hover:shadow-3xl transition-all duration-300">
             <div className="flex flex-col space-y-1.5 p-8 bg-gradient-to-r from-[#60a5fa]/5 to-[#10b981]/5 border-b border-[#e2e8f0]">
               <div className="text-2xl font-bold tracking-tight flex items-center text-[#0f172a]">
                 <div className="p-2 rounded-lg bg-gradient-to-br from-[#60a5fa] to-[#3b82f6] mr-3 shadow-lg">

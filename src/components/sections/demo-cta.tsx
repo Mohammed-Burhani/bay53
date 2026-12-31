@@ -1,52 +1,25 @@
-import React from 'react';
-import { ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import Link from "next/link";
+import { FeatureActions } from "./features-shared";
 
-/**
- * DemoCTA Component
- * 
- * A vibrant call-to-action section featuring an indigo-to-purple gradient background,
- * high-impact heading, and a request demo button with an arrow icon.
- */
-const DemoCTA: React.FC = () => {
+export default function DemoCTA() {
   return (
-    <section 
-      className="py-[80px] px-4 relative overflow-hidden"
-      aria-labelledby="cta-heading"
-    >
-      {/* Gradient Background */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#60a5fa] via-[#10b981] to-[#22d3ee]" />
-      
-      {/* Animated orbs */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-white/10 rounded-full blur-3xl" />
-      
-      <div className="max-w-[896px] mx-auto text-center relative z-10">
-        {/* Heading: Experience BAY53 in Action */}
-        <h2 
-          id="cta-heading"
-          className="text-[36px] md:text-[40px] font-bold mb-6 tracking-tight leading-[1.2] text-white"
-        >
-          Experience <span className="drop-shadow-lg">BAY53</span> in Action
+    <section className="bg-gradient-to-r from-[#60a5fa] via-[#10b981] to-[#22d3ee] px-4 py-16 text-center sm:py-20">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="mb-5 text-balance text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
+          Explore BAY53 ERP for Your Business
         </h2>
-
-        {/* Subtext */}
-        <p className="text-[18px] md:text-[20px] mb-8 leading-[1.625] max-w-[768px] mx-auto font-medium text-white/95">
-          See how our features can transform your business operations
+        <p className="mb-8 text-lg leading-relaxed text-slate-900">
+          Bring a real order to your demo. For trading and distribution, follow it from purchasing
+          and stock through delivery, invoicing and accounting. For manufacturing, bring a product
+          and review its materials, routing, production orders and costs.
         </p>
-
-        {/* Request a Demo Button */}
-        <div className="flex justify-center">
-          <Button asChild size="lg" variant="default" className="h-[60px] px-8 bg-white text-[#0f172a] hover:bg-white/95 text-[18px] shadow-xl hover:shadow-2xl font-semibold border-0">
-            <a href="/contact">
-              Request a Demo
-              <ArrowRight className="ml-2 h-5 w-5 shrink-0" strokeWidth={2} />
-            </a>
-          </Button>
-        </div>
+        <FeatureActions onBanner />
+        <p className="mt-7 text-slate-900">
+          <Link className="font-semibold underline underline-offset-4" href="/pricing">Explore BAY53 Pricing</Link>
+          {" or "}
+          <Link className="font-semibold underline underline-offset-4" href="/about">learn more about BAY53</Link>.
+        </p>
       </div>
     </section>
   );
-};
-
-export default DemoCTA;
+}
