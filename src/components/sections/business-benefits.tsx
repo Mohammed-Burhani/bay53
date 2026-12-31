@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Building2, Coins, FileCheck2, GitBranch, ChartNoAxesCombined, Settings2, CircleHelp } from "lucide-react";
 import { FeatureHeading, FeatureTable } from "./features-shared";
 
 const purchaseSteps = [
@@ -13,41 +13,67 @@ const purchaseSteps = [
 ];
 
 const configuration = [
-  ["Workflows", "Where does an enquiry become an invoice? How does a requisition move through to goods receipt?"],
-  ["Authorisation", "Which documents need approval, and who can authorise them?"],
-  ["Reports", "Which figures do managers need by company, item, customer or supplier?"],
-  ["Operating model", "Do your teams trade, distribute, manufacture or combine these activities?"],
+  { title: "Workflows", icon: GitBranch, question: "Where does an enquiry become an invoice? How does a requisition move through to goods receipt?" },
+  { title: "Authorisation", icon: FileCheck2, question: "Which documents need approval, and who can authorise them?" },
+  { title: "Reports", icon: ChartNoAxesCombined, question: "Which figures do managers need by company, item, customer or supplier?" },
+  { title: "Operating model", icon: Settings2, question: "Do your teams trade, distribute, manufacture or combine these activities?" },
 ];
 
 export default function BusinessWorkflows() {
   return (
     <>
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
-        <div className="mx-auto mb-9 max-w-3xl text-center">
+      <section id="purchase-workflow" className="mx-auto max-w-6xl scroll-mt-32 px-5 py-14 sm:px-8 sm:py-20 xl:px-0">
+        <div className="mb-9 max-w-3xl">
           <FeatureHeading>How Does ERP Connect Accounting, Inventory and Purchasing?</FeatureHeading>
           <p className="text-lg leading-relaxed">
             The purchase order shows what you ordered. The goods receipt shows what arrived.
-            Accounts can compare both records with the supplier’s invoice.
+            Accounts can compare both records with the supplier's invoice.
           </p>
         </div>
-        <div className="grid items-start gap-8 lg:grid-cols-[3fr_2fr] lg:gap-14">
-          <ol className="list-decimal space-y-4 pl-7 leading-relaxed text-slate-700 marker:font-bold marker:text-blue-700">
-            {purchaseSteps.map((step) => <li key={step} className="pl-2">{step}</li>)}
+        <div className="grid items-start gap-8 lg:grid-cols-[1fr_0.95fr] lg:gap-14">
+          <ol className="relative space-y-4 leading-relaxed text-slate-700 before:absolute before:bottom-5 before:left-[19px] before:top-5 before:w-px before:bg-teal-200">
+            {purchaseSteps.map((step, index) => (
+              <li key={step} className="relative flex min-h-10 items-center gap-4">
+                <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full border border-teal-200 bg-teal-50 text-sm font-bold tabular-nums text-teal-800">{index + 1}</span>
+                <span>{step}</span>
+              </li>
+            ))}
           </ol>
-          <aside className="space-y-4 rounded-xl border border-emerald-100 bg-emerald-50/60 p-6 sm:p-8">
-            <h3 className="text-xl font-semibold text-slate-900">500 units ordered, 450 received</h3>
+          <aside className="space-y-5 rounded-3xl border border-teal-200 bg-gradient-to-br from-teal-50 via-white to-blue-50 p-6 shadow-sm sm:p-8">
+            <h3 className="text-xl font-semibold tracking-tight text-slate-900">500 units ordered, 450 received</h3>
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              {[
+                ["Ordered", "500", "text-slate-900"],
+                ["Received", "450", "text-emerald-700"],
+                ["Shortfall", "50", "text-amber-700"],
+              ].map(([label, value, tone]) => (
+                <div key={label} className="min-w-0 rounded-xl border border-white bg-white/90 px-1 py-4 text-center shadow-xs sm:px-3">
+                  <div className={`text-2xl font-bold tabular-nums sm:text-3xl ${tone}`}>{value}</div>
+                  <div className="mt-1 text-xs font-medium text-slate-600 sm:text-sm">{label}</div>
+                </div>
+              ))}
+            </div>
+            <div>
+              <div className="mb-2 flex items-center justify-between gap-2 text-sm font-medium text-slate-600">
+                <span>Goods received</span><span className="font-semibold text-emerald-800">90%</span>
+              </div>
+              <div role="meter" aria-label="Percentage of purchase order received" aria-valuemin={0} aria-valuemax={100} aria-valuenow={90} className="flex h-2.5 overflow-hidden rounded-full bg-amber-100">
+                <div className="w-[90%] rounded-full bg-gradient-to-r from-teal-500 to-emerald-600" />
+              </div>
+            </div>
             <p className="leading-relaxed">
               A distributor can identify the 50-unit shortfall before processing the invoice.
               A manufacturer can check whether enough raw material arrived to start production.
             </p>
-            <p className="leading-relaxed">
-              During your demo, ask which stock and ledger entries post automatically and which require manual entry.
-            </p>
+            <div className="flex items-start gap-3 rounded-xl border border-teal-100 bg-white/80 p-4">
+              <CircleHelp aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-teal-700" />
+              <p className="text-sm leading-relaxed">During your demo, ask which stock and ledger entries post automatically and which require manual entry.</p>
+            </div>
           </aside>
         </div>
       </section>
 
-      <section className="bg-gradient-to-br from-[#f0fdf4] via-white to-[#ecfeff] px-4 py-14 sm:py-20">
+      <section className="border-y border-slate-100 bg-gradient-to-br from-[#f5f9ff] via-white to-[#eafaf5] px-5 py-14 sm:px-8 sm:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2 lg:gap-14">
           <div>
             <FeatureHeading>How Does ERP Help Manage Multiple Companies and Currencies?</FeatureHeading>
@@ -56,8 +82,12 @@ export default function BusinessWorkflows() {
               separate records for its trading and manufacturing companies. A UAE importer can
               record supplier purchases in a foreign currency and local transactions in AED.
             </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <span className="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-3 text-sm font-semibold text-blue-800"><Building2 aria-hidden="true" className="size-5" /> Multi-company</span>
+              <span className="inline-flex items-center gap-2 rounded-xl border border-teal-100 bg-white px-4 py-3 text-sm font-semibold text-teal-800"><Coins aria-hidden="true" className="size-5" /> Multi-currency</span>
+            </div>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-soft sm:p-8">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
             <h3 className="mb-4 text-xl font-semibold">Questions for your demo</h3>
             <ul className="list-disc space-y-3 pl-5 leading-relaxed text-slate-600 marker:text-emerald-600">
               <li>How do we enter and update exchange rates?</li>
@@ -70,8 +100,8 @@ export default function BusinessWorkflows() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
-        <div className="mx-auto mb-8 max-w-3xl text-center">
+      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20 xl:px-0">
+        <div className="mb-8 max-w-3xl">
           <FeatureHeading>ERP System Functionality and Business Operations</FeatureHeading>
           <p className="text-lg leading-relaxed">
             Follow a transaction from start to finish to see which teams share records,
@@ -91,7 +121,7 @@ export default function BusinessWorkflows() {
         />
       </section>
 
-      <section className="bg-gradient-to-br from-[#ecfeff] via-white to-[#f0fdf4] px-4 py-14 sm:py-20">
+      <section className="border-y border-slate-100 bg-[#f4f9fb] px-5 py-14 sm:px-8 sm:py-20">
         <div className="mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-2 lg:gap-14">
           <div>
             <FeatureHeading>ERP Configuration and Customisation for Business Requirements</FeatureHeading>
@@ -100,23 +130,24 @@ export default function BusinessWorkflows() {
               handle, what can be configured and what needs custom development. Agree on scope,
               cost, responsibilities and timelines before development begins.
             </p>
-            <Link href="/contact#sales" className="inline-flex items-center gap-2 font-semibold text-blue-700 hover:underline">
+            <Link href="/contact#sales" className="inline-flex items-center gap-2 font-semibold text-blue-700 underline-offset-4 hover:underline">
               Contact Sales to Discuss Your ERP Requirements <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
             </Link>
           </div>
-          <dl className="divide-y divide-slate-200">
-            {configuration.map(([area, question]) => (
-              <div key={area} className="py-4 first:pt-0 last:pb-0">
-                <dt className="mb-1 text-lg font-semibold text-slate-900">{area}</dt>
-                <dd className="leading-relaxed text-slate-600">{question}</dd>
+          <dl className="grid gap-3 sm:grid-cols-2">
+            {configuration.map(({ title, question, icon: Icon }) => (
+              <div key={title} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+                <Icon aria-hidden="true" className="mb-3 size-6 text-teal-700" />
+                <dt className="mb-1.5 font-semibold text-slate-900">{title}</dt>
+                <dd className="text-sm leading-relaxed text-slate-600">{question}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
-        <div className="mx-auto mb-8 max-w-3xl text-center">
+      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20 xl:px-0">
+        <div className="mb-8 max-w-3xl">
           <FeatureHeading>ERP Reporting and Business Visibility</FeatureHeading>
           <p className="text-lg leading-relaxed">
             Choose a report for the question you need to answer, from outstanding balances to stock that needs reordering.

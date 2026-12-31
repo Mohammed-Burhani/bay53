@@ -1,4 +1,5 @@
 import { FeatureHeading, FeatureTable } from "./features-shared";
+import { Check, Truck, Factory, MessageCircleQuestion } from "lucide-react";
 
 const checklist = [
   ["Functional coverage", "Does the system cover your accounting, inventory, purchasing, sales and production needs?"],
@@ -31,26 +32,30 @@ const questions = [
 export default function FeatureEvaluation() {
   return (
     <>
-      <section className="bg-gradient-to-br from-[#f0fdf4] via-white to-[#ecfeff] px-4 py-14 sm:py-20">
+      <section id="evaluation" className="scroll-mt-32 border-y border-slate-100 bg-gradient-to-br from-[#f4f9ff] via-white to-[#ecf9f5] px-5 py-14 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-6xl">
-          <div className="mx-auto mb-9 max-w-3xl text-center">
+          <div className="mb-9 max-w-3xl">
             <FeatureHeading>What Should Businesses Look for in an ERP System?</FeatureHeading>
             <p className="text-lg leading-relaxed">
               Ask each vendor to walk through the same business process. Check how departments
               share records and confirm the deployment model, including which services run in the cloud.
             </p>
           </div>
-          <ol className="grid list-decimal gap-x-12 gap-y-5 pl-6 marker:font-bold marker:text-blue-700 md:grid-cols-2">
+          <ul className="grid gap-3 md:grid-cols-2">
             {checklist.map(([topic, question]) => (
-              <li key={topic} className="pl-1">
-                <strong className="font-semibold text-slate-900">{topic}</strong>
-                <p className="mt-1 leading-relaxed">{question}</p>
+              <li key={topic} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-700"><Check aria-hidden="true" className="size-5" /></span>
+                <div>
+                  <strong className="font-semibold text-slate-900">{topic}</strong>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{question}</p>
+                </div>
               </li>
             ))}
-          </ol>
-          <div className="mt-14 grid gap-10 xl:grid-cols-2">
-            <article id="trading" className="scroll-mt-32">
-              <h3 className="mb-4 text-balance text-2xl font-semibold tracking-tight">
+          </ul>
+          <div className="mt-14 grid gap-6 xl:grid-cols-2">
+            <article id="trading" className="min-w-0 scroll-mt-32 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+              <Truck aria-hidden="true" className="mb-4 size-8 text-blue-700" />
+              <h3 className="mb-4 text-balance text-2xl font-semibold tracking-tight text-slate-900">
                 What Trading and Distribution Businesses Should Check
               </h3>
               <p className="mb-5 leading-relaxed">
@@ -69,8 +74,9 @@ export default function FeatureEvaluation() {
                 ]}
               />
             </article>
-            <article id="manufacturing" className="scroll-mt-32">
-              <h3 className="mb-4 text-balance text-2xl font-semibold tracking-tight">
+            <article id="manufacturing" className="min-w-0 scroll-mt-32 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+              <Factory aria-hidden="true" className="mb-4 size-8 text-teal-700" />
+              <h3 className="mb-4 text-balance text-2xl font-semibold tracking-tight text-slate-900">
                 What Are the Essential Features of Manufacturing ERP Software?
               </h3>
               <p className="mb-5 leading-relaxed">
@@ -93,15 +99,18 @@ export default function FeatureEvaluation() {
         </div>
       </section>
 
-      <section id="faq" className="mx-auto max-w-4xl scroll-mt-32 px-4 py-14 sm:py-20">
-        <div className="mb-8 text-center">
+      <section id="faq" className="mx-auto grid max-w-6xl scroll-mt-32 gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[0.75fr_1.25fr] lg:gap-14 xl:px-0">
+        <div>
           <FeatureHeading>Frequently Asked Questions About ERP Software Features</FeatureHeading>
         </div>
-        <div className="divide-y divide-slate-200">
+        <div className="space-y-3">
           {questions.map(({ question, answer }) => (
-            <article key={question} className="py-6 first:pt-0 last:pb-0">
-              <h3 className="mb-2 text-xl font-semibold text-slate-900">{question}</h3>
-              <p className="leading-relaxed">{answer}</p>
+            <article key={question} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5 sm:gap-4 sm:p-6">
+              <MessageCircleQuestion aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-teal-700" />
+              <div>
+                <h3 className="mb-2 text-lg font-semibold text-slate-900">{question}</h3>
+                <p className="leading-relaxed text-slate-600">{answer}</p>
+              </div>
             </article>
           ))}
         </div>
