@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {
-  ArrowRight, BookOpen, Boxes, ChevronDown, ClipboardCheck, Factory,
+  ArrowRight, BookOpen, Boxes, Check, ChevronDown, ClipboardCheck, Factory,
   ReceiptText, ShoppingCart, Users, type LucideIcon,
 } from "lucide-react";
 import { getModuleLink, type ModuleKey } from "@/lib/module-links";
@@ -75,7 +75,7 @@ const features: ModuleFeature[] = [
     icon: Factory,
     example: "Compare the materials a product requires with stock on hand and open purchases before scheduling work.",
     items: [
-      "Define a Bill of Materials (BOM) with each product’s components and quantities.",
+      "Define a Bill of Materials (BOM) with each product's components and quantities.",
       "Set the sequence of operations using routing.",
       "Plan production requirements and record the work in production orders.",
       "Review production costing for the finished product.",
@@ -100,14 +100,23 @@ const features: ModuleFeature[] = [
 
 export default async function FeatureGrid() {
   const moduleLink = await getModuleLink();
+  const tones: Record<ModuleKey, string> = {
+    accounting: "bg-blue-100 text-blue-700",
+    inventory: "bg-emerald-100 text-emerald-700",
+    purchasing: "bg-orange-100 text-orange-700",
+    sales: "bg-violet-100 text-violet-700",
+    production: "bg-indigo-100 text-indigo-700",
+    crm: "bg-cyan-100 text-cyan-700",
+    quality: "bg-teal-100 text-teal-700",
+  };
 
   return (
     <>
-      <section className="bg-white px-4 py-14 sm:py-20">
+      <section id="feature-overview" className="scroll-mt-32 bg-white px-5 py-14 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-6xl">
-          <div className="mx-auto mb-8 max-w-3xl text-center">
+          <div className="mb-8 grid items-start gap-3 lg:grid-cols-[1fr_1fr] lg:gap-14">
             <FeatureHeading>What Are the Key Features of ERP Software?</FeatureHeading>
-            <p className="text-lg leading-relaxed">
+            <p className="max-w-2xl leading-relaxed sm:text-base lg:text-lg">
               A purchase affects both stock and supplier balances. A sales order connects customer
               records with stock availability, delivery and billing. See how BAY53 ERP, developed
               by Burhani Technologies, supports each part of these workflows.
@@ -130,28 +139,35 @@ export default async function FeatureGrid() {
         </div>
       </section>
 
-      <section className="bg-gradient-to-br from-[#fef3f2] via-white to-[#ecfeff] px-4 py-14 sm:py-20">
-        <div className="mx-auto max-w-5xl">
-          <div className="mb-8 text-center">
+      <section id="core-features" className="scroll-mt-32 border-y border-slate-100 bg-[#f4f9fb] px-5 py-14 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-8">
             <FeatureHeading>Explore the Core Features of BAY53 ERP</FeatureHeading>
           </div>
-          <div className="space-y-3">
+          <div className="grid items-start gap-4 lg:grid-cols-2">
             {features.map(({ key, title, icon: Icon, example, items, link }) => (
-              <details key={key} open={key === "accounting"} className="group rounded-xl border border-slate-200 bg-white shadow-soft">
-                <summary className="cursor-pointer list-none rounded-xl p-5 focus-visible:outline-blue-600 sm:px-7 [&::-webkit-details-marker]:hidden">
+              <details key={key} open={key === "accounting"} className={`group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-colors hover:border-blue-200 open:border-teal-300 ${key === "accounting" ? "lg:col-span-2" : ""}`}>
+                <summary className="cursor-pointer list-none rounded-2xl p-5 focus-visible:outline-blue-600 sm:p-6 [&::-webkit-details-marker]:hidden">
                   <h3 className="flex items-center gap-4 text-base font-semibold leading-snug text-slate-900 md:text-xl">
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-100 to-emerald-100">
-                      <Icon aria-hidden="true" className="size-6 text-blue-700" />
+                    <span className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${tones[key]}`}>
+                      <Icon aria-hidden="true" className="size-6" />
                     </span>
                     {title}
-                    <ChevronDown aria-hidden="true" className="ml-auto size-5 shrink-0 text-slate-600 transition-transform group-open:rotate-180" />
+                    <span className="ml-auto flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 group-open:bg-teal-100 group-open:text-teal-700">
+                      <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180" />
+                    </span>
                   </h3>
                 </summary>
-                <div className="space-y-5 px-5 pb-6 leading-relaxed text-slate-600 sm:pl-[88px] sm:pr-12">
+                <div className="mx-5 space-y-5 border-t border-slate-100 pb-6 pt-5 leading-relaxed text-slate-600 sm:mx-6">
                   <p className="leading-relaxed">{example}</p>
                   {items && (
-                    <ul className="list-disc space-y-2 pl-5 marker:text-emerald-600">
-                      {items.map((item) => <li key={item}>{item}</li>)}
+                    <ul className={`grid gap-3 ${key === "accounting" ? "md:grid-cols-2" : ""}`}>
+                      {items.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5 rounded-lg bg-slate-50 p-3 text-sm leading-relaxed sm:text-base">
+                          <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-emerald-700" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
                     </ul>
                   )}
                   <Link href={moduleLink(key) ?? "/modules"} className="inline-flex items-center gap-2 font-semibold text-blue-700 hover:underline">
@@ -162,7 +178,7 @@ export default async function FeatureGrid() {
             ))}
           </div>
           <div className="mt-8 text-center">
-            <Link href="/contact#demo" className="inline-flex items-center gap-2 font-semibold text-blue-700 hover:underline">
+            <Link href="/contact#demo" className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-white px-5 py-3 text-sm font-semibold text-blue-700 transition-colors hover:bg-blue-50 sm:text-base">
               Book a Demo to Review BAY53 ERP Modules <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
             </Link>
           </div>

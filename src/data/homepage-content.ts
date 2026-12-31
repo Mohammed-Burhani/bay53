@@ -1,8 +1,8 @@
 import { SITE_URL } from "@/lib/site";
 
-export const homeTitle = "ERP Software UAE | Trading & Manufacturing ERP | BAY53";
+export const homeTitle = "ERP Software | Trading & Manufacturing ERP | BAY53";
 export const homeDescription =
-  "BAY53 ERP connects accounting, inventory, purchasing, sales and production for trading, distribution and manufacturing firms in the UAE. Book a demo.";
+  "BAY53 ERP connects accounting, inventory, purchasing, sales and production for trading, distribution and manufacturing firms. Book a demo.";
 
 export const homepageFaqs = [
   {

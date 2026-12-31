@@ -9,7 +9,7 @@ import {
   IndustrySolutions,
   BusinessStructures,
   WhyBay53,
-  UaeAndCustomisation,
+  ErpAndCustomisation,
   HomepageFaq,
   HomepageDemo,
 } from "@/components/sections/homepage-sections";
@@ -19,7 +19,7 @@ import { homeTitle, homeDescription, homepageStructuredData } from "@/data/homep
 export const metadata: Metadata = {
   title: homeTitle,
   description: homeDescription,
-  keywords: ["ERP software UAE", "ERP software Dubai", "trading ERP", "manufacturing ERP", "inventory management", "BAY53 ERP"],
+  keywords: ["ERP software", "business management software", "trading ERP", "manufacturing ERP", "inventory management", "BAY53 ERP"],
   alternates: { canonical: "/" },
   openGraph: {
     title: homeTitle,
@@ -49,7 +49,7 @@ export default function Home() {
         <IndustrySolutions />
         <BusinessStructures />
         <WhyBay53 />
-        <UaeAndCustomisation />
+        <ErpAndCustomisation />
         <HomepageFaq />
         <HomepageDemo />
       </main>
