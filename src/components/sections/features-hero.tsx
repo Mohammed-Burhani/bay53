@@ -43,7 +43,7 @@ export default function FeaturesHero() {
           <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
             <div>
               <h1 className="mb-6 text-balance text-[2.35rem] font-bold leading-[1.12] tracking-[-0.04em] text-slate-900 sm:text-5xl lg:text-[3.25rem]">
-                ERP Software <span className="bg-gradient-to-r from-blue-700 to-emerald-600 bg-clip-text text-transparent">Features</span> for UAE Businesses
+                ERP Software <span className="bg-gradient-to-r from-blue-700 to-emerald-600 bg-clip-text text-transparent">Features</span> for Businesses
               </h1>
               <p className="mb-7 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
                 BAY53 ERP connects accounting, inventory, purchasing, sales, distribution and production.

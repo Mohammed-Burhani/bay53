@@ -27,7 +27,7 @@ export default function BusinessWorkflows() {
           <FeatureHeading>How Does ERP Connect Accounting, Inventory and Purchasing?</FeatureHeading>
           <p className="text-lg leading-relaxed">
             The purchase order shows what you ordered. The goods receipt shows what arrived.
-            Accounts can compare both records with the supplier's invoice.
+            Accounts can compare both records with the supplier’s invoice.
           </p>
         </div>
         <div className="grid items-start gap-8 lg:grid-cols-[1fr_0.95fr] lg:gap-14">
@@ -79,8 +79,8 @@ export default function BusinessWorkflows() {
             <FeatureHeading>How Does ERP Help Manage Multiple Companies and Currencies?</FeatureHeading>
             <p className="text-lg leading-relaxed">
               BAY53 supports multi-company and multi-currency accounting. A group can maintain
-              separate records for its trading and manufacturing companies. A UAE importer can
-              record supplier purchases in a foreign currency and local transactions in AED.
+              separate records for its trading and manufacturing companies. An importer can
+              record supplier purchases in a foreign currency and other transactions in its local currency.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <span className="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-3 text-sm font-semibold text-blue-800"><Building2 aria-hidden="true" className="size-5" /> Multi-company</span>

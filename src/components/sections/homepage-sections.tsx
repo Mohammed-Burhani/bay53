@@ -112,7 +112,7 @@ export function ConnectedWorkflows() {
     <section className="py-20 px-4 bg-white">
       <div className="max-w-[1280px] mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <SectionHeading>One Integrated ERP System for UAE Business Operations</SectionHeading>
+          <SectionHeading>One Integrated ERP System for Business Operations</SectionHeading>
           <p className="text-lg leading-relaxed">
             BAY53 organises work around connected modules so each department can see the information
             its next step depends on.
@@ -247,15 +247,15 @@ export function WhyBay53() {
   );
 }
 
-export function UaeAndCustomisation() {
+export function ErpAndCustomisation() {
   return (
     <section className="py-20 px-4 bg-white">
       <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
         <article className={cardClass + " flex flex-col"}>
-          <SectionHeading>ERP Software for Dubai and the Wider UAE</SectionHeading>
+          <SectionHeading>ERP Software for Growing Businesses</SectionHeading>
           <p className="text-lg mb-6">
-            Whether you operate in Dubai or another emirate, review your currencies, companies,
-            approvals and reporting needs with the BAY53 team. BAY53 is developed by Burhani Technologies.
+            Review your currencies, companies, approvals and reporting needs with the BAY53 team.
+            BAY53 is developed by Burhani Technologies.
           </p>
           <div className="mt-auto"><TextLink href="/about">Read about BAY53</TextLink></div>
         </article>

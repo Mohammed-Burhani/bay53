@@ -7,15 +7,15 @@ import FeatureEvaluation from "@/components/sections/technical-specs";
 import DemoCTA from "@/components/sections/demo-cta";
 import Footer from "@/components/sections/footer";
 
-const title = "ERP Software Features for UAE Businesses | BAY53 ERP";
+const title = "ERP Software Features for Businesses | BAY53 ERP";
 const description =
-  "Explore ERP software features for UAE trading and manufacturing businesses. See how BAY53 connects accounting, inventory, purchasing, sales and production.";
+  "Explore ERP software features for trading and manufacturing businesses. See how BAY53 connects accounting, inventory, purchasing, sales and production.";
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/features" },
-  keywords: ["ERP software features", "UAE trading ERP", "manufacturing ERP", "BAY53 ERP"],
+  keywords: ["ERP software features", "trading ERP", "manufacturing ERP", "BAY53 ERP"],
   openGraph: { title, description, url: "/features", type: "website", siteName: "BAY53" },
 };
 

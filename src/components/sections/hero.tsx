@@ -11,7 +11,7 @@ export default function HeroSection() {
       <div className="max-w-[1280px] mx-auto relative z-10">
         <div className="text-center max-w-[960px] mx-auto">
           <h1 className="text-4xl md:text-[60px] font-bold mb-6 text-[#0f172a] leading-[1.1] tracking-[-0.02em]">
-            <span className="gradient-text">ERP Software UAE</span> for Trading, Distribution and Manufacturing
+            <span className="gradient-text">ERP Software</span> for Trading, Distribution and Manufacturing
           </h1>
 
           <p className="text-[20px] text-[#334155] mb-10 max-w-[768px] mx-auto leading-[1.6]">

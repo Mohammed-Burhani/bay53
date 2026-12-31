@@ -39,7 +39,7 @@ const CURRENCIES = [
   { code: "USD", symbol: "$", name: "US Dollar" },
   { code: "EUR", symbol: "€", name: "Euro" },
   { code: "GBP", symbol: "£", name: "British Pound" },
-  { code: "AED", symbol: "د.إ", name: "UAE Dirham" },
+  { code: "AED", symbol: "د.إ", name: "Emirati Dirham" },
 ];
 
 const INDIAN_STATES = [
